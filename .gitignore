@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+aipdd_env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model weights and binary artifacts
+*.pt
+*.pth
+*.onnx
+*.h5
+*.keras
+*.engine
+*.tflite
+*.pkl
+*.joblib
+
+# Logs and runtime data
+*.log
+logs/
+events.db
+*.sqlite
+*.sqlite3
+
+# Local secrets/config
+.env
+.env.*
+*.pem
+*.key
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

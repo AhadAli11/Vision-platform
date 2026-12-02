@@ -1,0 +1,19 @@
+flowchart LR
+    CAM["E1: IP Camera"]
+    TRG["E2: Automated Trigger System"]
+    ADM["E3: Administrator"]
+    OPR["E4: Security Operator"]
+    NOT["E5: Notification Service"]
+
+    SYS(("0: AI Object Detection<br/>and Analytics System"))
+
+    CAM -->|"RTSP video stream"| SYS
+    TRG -->|"arm / disarm / sensor event"| SYS
+    ADM -->|"configuration, model artifact, alert rules"| SYS
+    OPR -->|"alert acknowledgement"| SYS
+
+    SYS -->|"alert message + snapshot"| NOT
+    NOT -->|"delivered notification"| OPR
+    SYS -->|"live detections, event history"| OPR
+    SYS -->|"health metrics, exported logs"| ADM
+    SYS -->|"alert callback"| TRG

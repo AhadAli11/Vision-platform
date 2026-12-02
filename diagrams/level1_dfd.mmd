@@ -1,0 +1,42 @@
+flowchart LR
+    CAM["E1: IP Camera"]
+    ADM["E3: Administrator"]
+    OPR["E4: Security Operator"]
+    NOT["E5: Notification Service"]
+
+    P1(("1.0<br/>Ingest Video"))
+    P2(("2.0<br/>Preprocess Frame"))
+    P3(("3.0<br/>Run Model Inference"))
+    P4(("4.0<br/>Post-process<br/>Detections"))
+    P5(("5.0<br/>Evaluate Alert Rules"))
+    P6(("6.0<br/>Log and Sync Events"))
+
+    D1[("D1: Configuration Store")]
+    D2[("D2: Model Repository")]
+    D3[("D3: Local Event Log")]
+    D4[("D4: Central Database")]
+
+    CAM -->|"RTSP stream"| P1
+    P1 -->|"raw frame + timestamp"| P2
+    P2 -->|"normalised tensor + scale/pad"| P3
+    P3 -->|"raw output tensor"| P4
+    P4 -->|"filtered detections (original-frame boxes)"| P5
+    P4 -->|"filtered detections"| P6
+    P5 -->|"alert"| P6
+    P5 -->|"alert + snapshot"| NOT
+    NOT -->|"notification"| OPR
+
+    ADM -->|"settings, rules"| D1
+    ADM -->|"model file"| D2
+    D1 -->|"stream URIs, thresholds"| P1
+    D1 -->|"input size, mean/std"| P2
+    D1 -->|"conf / IoU thresholds"| P4
+    D1 -->|"alert rules"| P5
+    D2 -->|"model weights"| P3
+
+    P6 -->|"event rows"| D3
+    D3 -->|"unsynced rows"| P6
+    P6 -->|"batched records"| D4
+    D4 -->|"event history"| OPR
+    OPR -->|"acknowledgement"| P5
+    P6 -->|"health metrics"| ADM
